@@ -1,18 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Калькулятор услуг</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
 
     <h1>Калькулятор стоимости услуг</h1>
 
     <form>
+
         <label for="quantity">Количество:</label>
         <input type="number" id="quantity" min="1" value="1">
 
@@ -36,6 +40,7 @@
         </div>
 
         <div id="options" hidden>
+
             <h3>Выберите вариант печати:</h3>
 
             <select id="printOption">
@@ -43,20 +48,25 @@
                 <option value="10">Плотная бумага</option>
                 <option value="25">Фотобумага</option>
             </select>
+
         </div>
 
         <div id="properties" hidden>
-            <h3>Дополнительное свойство:</h3>
+
+            <h3>Выберите тип сканирования:</h3>
 
             <label>
-                <input type="radio" name="scan" value="color" cheked>
+                <input type="radio" name="scan" value="color" checked>
                 Цветное сканирование
             </label>
+
             <label>
-                <input type="radio" name="scan" value="bw" cheked>
-                Черное белое сканировние
+                <input type="radio" name="scan" value="bw">
+                Черно-белое сканирование
             </label>
+
         </div>
+
     </form>
 
     <div id="result">
