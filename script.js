@@ -1,89 +1,27 @@
-
-function getPrices() {
-    return {
-        services: [5, 5, 8],
-        printOptions: {
-            paper1: 5,
-            paper2: 10,
-            paper3: 25
-        },
-        colorScan: 10
-    };
-}
-
-
 function updatePrice() {
-    let prices = getPrices();
+let service = document.querySelector('[name="service"]:checked').value;
+let quantity = +document.getElementById("quantity").value;
 
-    let quantity = Number(
-        document.getElementById("quantity").value
-    );
+document.getElementById("options").hidden = service !== "2";
+document.getElementById("properties").hidden = service !== "3";
 
-    let services = document.getElementsByName("service");
-    let service = "";
+let price = 5;
 
-    services.forEach(function(radio) {
-        if (radio.checked) {
-            service = radio.value;
-        }
-    });
+if (service === "2")
+    price = +document.getElementById("printOption").value;
 
-    let options = document.getElementById("options");
-    let properties = document.getElementById("properties");
+if (service === "3")
+    price = document.querySelector('[name="scan"]:checked').value === "color" ? 18 : 8;
 
-    // Показываем нужные дополнительные элементы
-    options.hidden = service !== "2";
-    properties.hidden = service !== "3";
+document.getElementById("result").textContent =
+    quantity > 0 ? "Стоимость: " + price * quantity + " руб." : "Введите правильное количество";
 
-    let price = 0;
-
-    if (service === "1") {
-        price = prices.services[0];
-    }
-
-    if (service === "2") {
-        let select = document.getElementById("printOption");
-        price = Number(select.value);
-    }
-
-    if (service === "3") {
-        price = prices.services[2];
-
-        let scan = documant.querySlector('input[name="scan]:cheked');
-
-        if (scan.value==="color) {
-            price += prices.colorScan;
-        }
-    }
-
-    let result = document.getElementById("result");
-
-    if (quantity <= 0 || !Number.isInteger(quantity)) {
-        result.textContent = "Введите правильное количество";
-    } else {
-        result.textContent =
-            "Стоимость: " + (price * quantity) + " руб.";
-    }
 }
 
+document.querySelectorAll("input, select").forEach(element =>
+element.addEventListener("change", updatePrice)
+);
 
-// Запуск программы после загрузки страницы
-window.addEventListener("DOMContentLoaded", function() {
+document.getElementById("quantity").addEventListener("input", updatePrice);
 
-    let services = document.getElementsByName("service");
-
-    services.forEach(function(radio) {
-        radio.addEventListener("change", updatePrice);
-    });
-
-    document.getElementById("quantity")
-        .addEventListener("input", updatePrice);
-
-    document.getElementById("printOption")
-        .addEventListener("change", updatePrice);
-
-    document.getElementById('input'[name="scan"]').forEach(function(radio){
-        radio.addEventListener("change", updatePrice);
-
-    updatePrice();
-});
+updatePrice();
