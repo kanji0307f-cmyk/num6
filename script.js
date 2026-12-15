@@ -49,9 +49,9 @@ function updatePrice() {
     if (service === "3") {
         price = prices.services[2];
 
-        let checkbox = document.getElementById("color");
+        let scan = documant.querySlector('input[name="scan]:cheked');
 
-        if (checkbox.checked) {
+        if (scan.value==="color) {
             price += prices.colorScan;
         }
     }
@@ -82,8 +82,8 @@ window.addEventListener("DOMContentLoaded", function() {
     document.getElementById("printOption")
         .addEventListener("change", updatePrice);
 
-    document.getElementById("color")
-        .addEventListener("change", updatePrice);
+    document.getElementById('input'[name="scan"]').forEach(function(radio){
+        radio.addEventListener("change", updatePrice);
 
     updatePrice();
 });
